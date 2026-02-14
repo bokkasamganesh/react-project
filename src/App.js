@@ -1,25 +1,31 @@
-import logo from './logo.svg';
 import './App.css';
-
+import Addtask from './MyComponents.js/Addtask';
+import MyComponent from './MyComponents.js/Mycomponents';
+import Tasklist from './MyComponents.js/Tasklist';
+import { useState } from 'react';
+// import Tasklist from './MyComponents.js/Tasklist';
+// import Taskitem from './MyComponents.js/taskitem';
+const task_array = ["gani" , "don"]
 function App() {
+  // const [taskarray , settaskarray] = useState([task_array]);
+  const [tasks, settasks] = useState([task_array]);
+  let somedata = "some value"
+  //call back function
+  const adddatatotask = (task)=> {
+    console.log(task,"from app")
+    settasks([...tasks, newtask])
+  }
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Addtask data = {somedata} getdata = {adddatatotask}/>
+      <MyComponent/>
+      <Tasklist taskdata = {tasks}/>
+      <h1> hello</h1>
+      
     </div>
   );
 }
 
 export default App;
+
+
